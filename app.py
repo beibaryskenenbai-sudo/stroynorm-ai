@@ -8,7 +8,7 @@ PROMPT='Ты учебный инженерный ассистент. Анали�
 with st.sidebar:
  st.header('Настройки ИИ')
  key=st.text_input('Gemini API key',type='password') or os.getenv('GEMINI_API_KEY','')
- model=st.text_input('Модель Gemini','gemini-2.5-flash')
+ model=st.text_input('Модель Gemini','gemini-3.5-flash-lite')
  st.caption('Учебный инструмент. Не заменяет инженерную экспертизу.')
 a,b=st.tabs(['ИИ-проверка проекта','Расчёт ВОР'])
 with a:
