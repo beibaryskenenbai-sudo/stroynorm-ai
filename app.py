@@ -28,7 +28,7 @@ with a:
     with st.spinner('ИИ анализирует данные…'):
      r=requests.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',headers={'x-goog-api-key':key},json={'system_instruction':{'parts':[{'text':PROMPT}]},'contents':[{'parts':[{'text':'Описание: '+desc+'\nНормативные выдержки: '+(context or 'Не предоставлены')}]}]},timeout=90)
      r.raise_for_status(); result='\n'.join(p.get('text','') for p in r.json()['candidates'][0]['content']['parts']); st.session_state['result']=result
-   except Exception as e: st.error('Не удалось получить ответ ИИ. Проверьте ключ, модель, документы и подключение. '+type(e).__name__)
+   except Exception as e: st.error(f"Ошибка Gemini API: HTTP {e.response.status_code}" if isinstance(e, requests.exceptions.HTTPError) and e.response is not None else type(e).__name__)
  if 'result' in st.session_state:
   st.markdown(st.session_state['result']); st.download_button('Скачать отчёт',st.session_state['result'],'report.txt')
 with b:
