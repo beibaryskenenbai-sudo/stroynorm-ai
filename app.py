@@ -63,6 +63,19 @@ st.markdown('''<style>
 .demo-example {border-left:3px solid #c65a32;padding:10px 13px;background:#fff8f2;border-radius:0 8px 8px 0;margin-bottom:10px;}
 .demo-example strong {color:#172a35;}
 @media(max-width:800px){.block-container{padding:2rem 1rem;}.hero{padding:24px;min-height:180px;}.hero:before{background:linear-gradient(90deg,rgba(14,34,44,.94),rgba(14,34,44,.62))}.hero h1,.hero p{max-width:100%;}.module-desc{min-height:0}}
+/* Gemini report: scoped to this result card, independent of browser theme. */
+.st-key-gemini_result_card {background:#ffffff!important;color:#172a35!important;border:1px solid #d3e3df!important;border-left:5px solid #228368!important;border-radius:15px!important;padding:20px 22px 16px!important;box-shadow:0 4px 15px #172a350d;}
+.st-key-gemini_result_card .gemini-result-head {padding:0 0 14px;border-bottom:1px solid #dce7e4;margin-bottom:2px;}
+.st-key-gemini_result_card .gemini-result-status {font-size:13px;font-weight:700;letter-spacing:.01em;color:#11634e!important;}
+.st-key-gemini_result_card .gemini-result-title {font-size:clamp(21px,2.5vw,27px);font-weight:750;line-height:1.3;color:#172a35!important;margin-top:6px;}
+.st-key-gemini_result_card .gemini-result-model {font-size:13px;line-height:1.5;color:#48616d!important;margin-top:4px;overflow-wrap:anywhere;}
+.st-key-gemini_result_card p,.st-key-gemini_result_card li,.st-key-gemini_result_card td,.st-key-gemini_result_card th,.st-key-gemini_result_card strong,.st-key-gemini_result_card em {color:#172a35!important;font-size:17px!important;line-height:1.7!important;overflow-wrap:anywhere;}
+.st-key-gemini_result_card p {white-space:pre-line;}
+.st-key-gemini_result_card h1,.st-key-gemini_result_card h2,.st-key-gemini_result_card h3,.st-key-gemini_result_card h4,.st-key-gemini_result_card h5,.st-key-gemini_result_card h6 {color:#172a35!important;overflow-wrap:anywhere;line-height:1.4!important;font-size:20px!important;letter-spacing:normal!important;margin-top:12px!important;}
+.st-key-gemini_result_card a {color:#0b655e!important;text-decoration:underline;}
+.st-key-gemini_result_card pre,.st-key-gemini_result_card code {white-space:pre-wrap!important;overflow-wrap:anywhere!important;color:#172a35!important;background:#edf4f2!important;font-size:15px!important;line-height:1.6!important;}
+.st-key-gemini_result_card .gemini-result-note {background:#f2f7f5;color:#38544f!important;padding:11px 13px;border-radius:8px;font-size:13px;line-height:1.5;margin-top:8px;}
+@media(max-width:800px){.st-key-gemini_result_card{padding:14px 14px 12px!important;}.st-key-gemini_result_card p,.st-key-gemini_result_card li{font-size:16px!important;}}
 </style>''',unsafe_allow_html=True)
 if 'rows' not in st.session_state: st.session_state.rows=[]
 if st.session_state.get('nav') not in PAGES: st.session_state.nav='Обзор'
@@ -426,9 +439,11 @@ elif page=='Проверка расчёта':
  if saved:
   if saved['stamp']!=stamp: st.warning('Данные изменились. Запустите анализ заново.')
   else:
-   st.markdown('### Рекомендации Gemini')
-   st.warning('Консультативный ответ: проверьте замечания самостоятельно.')
-   st.text(saved['text'])
+   with st.container(border=True,key='gemini_result_card'):
+    st.markdown(f'<div class="gemini-result-head"><div class="gemini-result-status">✓ Ответ Gemini получен</div><div class="gemini-result-title">Результат анализа AI</div><div class="gemini-result-model">Модель: {escape(str(saved["model"]))}</div></div>',unsafe_allow_html=True)
+    # Render the returned Markdown as text formatting, with raw HTML disabled.
+    st.markdown(saved['text'],unsafe_allow_html=False)
+    st.markdown('<div class="gemini-result-note">Рекомендации носят справочный характер. Проверяйте замечания и источники перед использованием.</div>',unsafe_allow_html=True)
    st.download_button('Скачать отчёт проверки',f"Раздел: {chosen}\nМодель: {saved['model']}\n\n{saved['text']}",'audit.txt')
 
 elif page=='Нормативы РК':
@@ -484,4 +499,4 @@ elif page=='Нормативы РК':
  st.caption('Полные тексты, в том числе платные стандарты, не копируются. Если карточка ведёт на общий перечень, найдите документ по шифру. Для реального проекта сверяйте редакцию, изменения, статус, область применения и нормы ценообразования.')
 
 st.divider()
-st.caption('СтройНорм AI 9.0 · учебный проект. Не предназначен для утверждения реальных проектных решений и смет.')
+st.caption('СтройНорм AI 9.1 · учебный проект. Не предназначен для утверждения реальных проектных решений и смет.')
